@@ -1,0 +1,84 @@
+---
+const { title = "Brody" } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <link rel="icon" href="/avatar.png" />
+    <style>
+      body {
+        margin: 0;
+        padding: 0 1rem;
+        background: #1d2021;
+        color: #fbf1c7;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 16px;
+      }
+
+      header {
+        padding-top: 1rem;
+      }
+
+      .flex-row {
+        display: flex;
+        align-items: center;
+      }
+
+      img {
+        width: 40px;
+      }
+
+      ul.nav {
+        display: flex;
+        list-style: none;
+        padding: 0;
+        margin-left: 1rem;
+      }
+
+      ul.nav li {
+        font-size: 1.5rem;
+        margin-left: 1rem;
+      }
+
+      a {
+        color: #8ec07c;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      ul {
+        margin-top: 2rem;
+      }
+
+      ul li {
+        margin: 0.4rem 0;
+      }
+
+      main {
+        max-width: 720px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="flex-row">
+        <img src="/avatar.png" alt="avatar" />
+        <ul class="nav">
+          <li><a href="/">about</a></li>
+          <li><a href="/posts">posts</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+  </body>

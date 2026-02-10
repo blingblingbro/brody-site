@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts");
+  return posts.map(post => ({
+    params: { slug: post.slug },
+    props: post,
+  }));
+}
+
+const post = Astro.props;
+---
+
+<Base title={post.data.title}>
+  <h1>{post.data.title}</h1>
+  <p>{post.data.date.toDateString()}</p>
+
+  <article>
+    <post.Content />
+  </article>
+
+  <p><a href="/posts">← back</a></p>
+</Base>
